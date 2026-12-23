@@ -27,7 +27,7 @@
                      commerce/alipay/reconcile))
 
 @title[#:tag "commerce"]{Commerce: Provider-Neutral Commerce Orchestration}
-@author{TuringLambdaAI}
+@author{TurLamAI}
 
 @defmodule[commerce]
 
