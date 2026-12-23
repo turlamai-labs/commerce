@@ -95,3 +95,62 @@ the database and any WAL files together, install the verified copy with the
 service owner and mode 0600, and start the service. Confirm Discovery, JWKS
 and login. Retain a separate encrypted copy and its recovery key off the host
 to cover host failure. Casdoor backup and Commerce backup are separate.
+
+## Publy key delivery
+
+On the same Unix host, provision the access-controlled socket described in
+[Publy's deploy guide](https://github.com/turlamai/publy/blob/main/deploy/README.md#optional-customer-key-recovery).
+Initialize a private nonce database with `initialize-sqlite-hosted-replay-store!`
+from `commerce/hosted-replay/sqlite`. Preserve it across restarts. Pass the
+following options to `customer-portal-service.rkt` before its positional
+arguments. The flags are atomic as a group.
+
+- `--publy-socket` selects the product-owned socket for ownership proof and
+  delivery. Grant its group only to the two service accounts.
+- `--recovery-key`, `--recovery-nonce-db`, `--recovery-issuer` and
+  `--recovery-service-id` configure Publy's dedicated authenticated callback.
+  Keep `/v1/recovery/*` internal at the HTTPS proxy. Continue to disable or
+  redact portal request logging.
+- Optionally pass `--identity-logout` with a provider logout URL on the issuer
+  origin. The portal shows it for users whose provider session persists.
+
+Binding requires the current product key and a recent, verified identity session.
+Commerce reserves one delivery per account and newer identity authentication
+before contacting Publy. The browser creates a non-exportable key pair and
+decrypts the replacement; Commerce receives only the ciphertext. Lost or
+interrupted delivery requires a fresh sign-in and a new replacement, which
+invalidates the undelivered key. This flow grants no paid rights.
+
+## Verified-email purchase for Publy
+
+On a computer, scan the checkout QR code with the Alipay app on your phone.
+On a phone, select **Open the Alipay app to pay**. If the QR code is temporarily unavailable on a computer, reload the payment options or continue on your phone.
+
+For a Publy deployment with NowPay Direct, pass `--publy-hosted` alongside
+the complete key delivery configuration and use an OIDC client configured for
+email sign-in. The portal requests `openid email` and requires an ID token
+with a signed email address and `email_verified: true`. Only the boolean
+verification result is persisted in the portal session. Commerce's stable
+customer identity is the signed issuer and case-sensitive subject.
+
+In the isolated Casdoor customer application, enable self-signup for its
+organization and configure **Magic link → Sign in or sign up**. Associate a
+working Email provider with the application's `magicLink` rule. Use
+`%link`, `%code` and `%expireTime` in customized mail content so the
+customer can use the link in the requesting browser or enter the code there
+when reading the mail on another device. Hide the separate **Signup link** sign-in item while keeping self-signup enabled so customers use a single email entry. Configure signup restrictions and
+required fields so a new customer can finish with just their email. Verify
+sign-in, first signup, the signed email claim and the explicit fresh-email
+challenge for reauthentication on the deployed provider before redirecting
+Publy's public purchase entry.
+
+The portal obtains the product's opaque account over the private socket.
+Requests are bound to the signed-in customer, and the product's Permit
+decision controls active access. Existing links take precedence over
+enrolling a new account. In-flight enrollment can be retried with the same
+customer identity after a service or database failure.
+
+When the portal confirms access, it guides the signed-in customer through saving a
+Publy Key, connecting a WeChat Official Account, and sending a first draft from
+the browser workbench or the Obsidian plugin. Both use the same account and Key.
+The customer reviews and publishes the draft in WeChat.

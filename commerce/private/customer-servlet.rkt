@@ -21,6 +21,8 @@
 (define (make-customer-api-servlet
          #:with-connection with-connection
          #:origin origin #:verify-product [verify-product #f]
+         #:deliver-product [deliver-product #f]
+         #:enroll-product [enroll-product #f] #:hosted-status [hosted-status #f]
          #:clock [clock current-seconds])
   (unless (and (procedure? with-connection)
                (procedure-arity-includes? with-connection 1)
@@ -28,6 +30,7 @@
                (regexp-match? #px"^https://[^/?#@ ]+$" origin)
                (or (not verify-product)
                    (and (procedure? verify-product) (procedure-arity-includes? verify-product 2)))
+               (or (not deliver-product) (procedure-arity-includes? deliver-product 5))
                (procedure? clock) (procedure-arity-includes? clock 0))
     (error 'make-customer-api-servlet "invalid customer deployment configuration"))
   (lambda (request)
@@ -54,7 +57,8 @@
                  #:body (or (request-post-data/raw request) #"")
                  #:session-token token #:csrf-token csrf
                  #:origin observed-origin #:expected-origin origin #:now (clock)
-                 #:verify-product verify-product)))))
+                 #:verify-product verify-product #:deliver-product deliver-product
+                 #:enroll-product enroll-product #:hosted-status hosted-status)))))
       (define response-headers
         (for/list ([h (in-list headers)] #:unless (equal? (car h) "Content-Type"))
           (header (string->bytes/utf-8 (car h)) (string->bytes/utf-8 (cdr h)))))

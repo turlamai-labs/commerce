@@ -28,12 +28,13 @@
 (define (valid-state? value)
   (and (string? value) (regexp-match? #px"^[0-9a-f]{64}$" value)))
 
+(define (request-cookies request)
+  (for/list ([h (in-list (request-headers/raw request))]
+             #:when (string-ci=? (bytes->string/latin-1 (header-field h)) "cookie"))
+    (bytes->string/latin-1 (header-value h))))
+
 (define (request-browser request)
-  (extract-unique-cookie
-   (for/list ([h (in-list (request-headers/raw request))]
-              #:when (string-ci=? (bytes->string/latin-1 (header-field h)) "cookie"))
-     (bytes->string/latin-1 (header-value h)))
-   login-cookie valid-state?))
+  (extract-unique-cookie (request-cookies request) login-cookie valid-state?))
 
 (define (pending? tx now)
   (< now (+ (login-transaction-started-at tx) login-lifetime)))
@@ -80,26 +81,43 @@
          #:with-connection with-connection #:origin origin
          #:client executable #:config config
          #:recovery-service [recovery-service #f]
-         #:verify-product [verify-product #f] #:clock [clock current-seconds])
+         #:verify-product [verify-product #f]
+         #:deliver-product [deliver-product #f] #:identity-logout [identity-logout #f]
+         #:enroll-product [enroll-product #f] #:hosted-status [hosted-status #f]
+         #:clock [clock current-seconds])
   (define settings (call-with-input-file config read-json))
   (unless (and (hash? settings)
                (equal? (hash-ref settings 'redirect_uri #f)
                        (string-append origin "/customer/callback")))
     (error 'make-customer-oidc-portal "OIDC callback must match customer portal origin"))
+  (define issuer (hash-ref settings 'issuer #f))
+  (when identity-logout
+    (define sign-out (string->url identity-logout))
+    (define identity (string->url issuer))
+    (unless (and (regexp-match? #px"^https://[A-Za-z0-9.:/-]+$" identity-logout)
+                 (equal? (url-host sign-out) (url-host identity))
+                 (= (or (url-port sign-out) 443) (or (url-port identity) 443))
+                 (pair? (url-path sign-out)))
+      (error 'make-customer-oidc-portal "identity sign-out must use the configured issuer origin")))
   (define client-slots (make-semaphore 4))
   (define (provider-call payload)
     (call-with-semaphore client-slots
       (lambda () (run-client executable config payload))
       (lambda () #f)))
-  (make-portal with-connection origin (hash-ref settings 'issuer #f)
+  (make-portal with-connection origin issuer
                (hash-ref settings 'client_id #f) provider-call
-               recovery-service verify-product clock))
+               recovery-service verify-product clock
+               #:deliver-product deliver-product #:identity-logout identity-logout
+               #:enroll-product enroll-product #:hosted-status hosted-status))
 
 (define (make-portal with-connection origin issuer client-id provider-call
-                     recovery-service verify-product clock)
+                     recovery-service verify-product clock
+                     #:deliver-product [deliver-product #f] #:identity-logout [identity-logout #f]
+                     #:enroll-product [enroll-product #f] #:hosted-status [hosted-status #f])
   (define adapter
     (make-customer-identity-adapter #:issuer issuer #:audience client-id
                                     #:verify values #:clock clock))
+  (define email-sign-in? (and enroll-product hosted-status #t))
   (define transactions (make-hash))
   (define transaction-lock (make-semaphore 1))
 
@@ -111,7 +129,7 @@
       (define verifier (random-token))
       (define result
         (provider-call (hasheq 'operation "begin" 'state state 'nonce nonce 'verifier verifier
-                              'reauthenticate reauthenticate?)))
+                              'reauthenticate reauthenticate? 'email_sign_in email-sign-in?)))
       (define location (and (hash? result) (hash-ref result 'authorization_url #f)))
       (define stored?
         (and (string? location)
@@ -153,22 +171,34 @@
                 (provider-call
                  (hasheq 'operation "finish" 'code code
                          'nonce (login-transaction-nonce transaction)
-                         'verifier (login-transaction-verifier transaction)))])
+                         'verifier (login-transaction-verifier transaction)
+                         'email_sign_in email-sign-in?))])
            (and (hash? claims)
+                (or (not email-sign-in?) (eq? (hash-ref claims 'email_verified #f) #t))
                 (or (not (login-transaction-reauthenticate? transaction))
                     (let ([authenticated-at (hash-ref claims 'auth_time #f)])
                       (and (exact-integer? authenticated-at)
                            (>= authenticated-at (login-transaction-started-at transaction)))))
                 claims))))
 
+  (define (login request)
+    (with-handlers ([exn:fail? (lambda (_) (unavailable))])
+      (define token (and email-sign-in? (extract-customer-session-cookie (request-cookies request))))
+      (define session (and token (with-connection (lambda (conn) (lookup-web-session conn token (clock))))))
+      (if (and session (customer-session-email-verified? session))
+          (response 303 #"See Other" (list (header #"Location" #"/customer")) #"Continue to your account.")
+          (start-login request #f))))
+
   (make-customer-portal-servlet
    #:with-connection with-connection #:origin origin #:clock clock
-   #:login (lambda (request) (start-login request #f))
+   #:login login
    #:reauthenticate (lambda (request) (start-login request #t))
    #:callback (make-customer-login-callback
                #:with-connection with-connection #:adapter adapter
                #:finish-oidc finish-login #:clock clock)
-   #:recovery-service recovery-service #:verify-product verify-product))
+   #:recovery-service recovery-service #:verify-product verify-product
+   #:deliver-product deliver-product #:identity-logout identity-logout
+   #:enroll-product enroll-product #:hosted-status hosted-status))
 
 (module+ test
   (require db net/uri-codec racket/promise rackunit "customer-mapping.rkt")
@@ -246,4 +276,44 @@
         (check-equal? (finish fresh-state (list fresh-browser)
                               '((iss . "https://id.example"))) 303)
         (check-equal? (sessions) 2))
+      (lambda () (disconnect db))))
+
+  (test-case "A verified returning customer skips the provider except during reauthentication"
+    (define db (sqlite3-connect #:database 'memory))
+    (dynamic-wind
+      void
+      (lambda ()
+        (initialize-customer-mapping! db)
+        (define now 1000)
+        (define begin #f)
+        (define (provider payload)
+          (cond
+            [(equal? (hash-ref payload 'operation) "begin")
+             (set! begin payload)
+             (hasheq 'authorization_url "https://id.example/authorize")]
+            [else (hasheq 'iss "https://id.example" 'aud "commerce" 'sub "buyer"
+                          'auth_time now 'exp (+ now 3600) 'email_verified #t)]))
+        (define router
+          (make-portal (lambda (operation) (operation db)) "https://portal.example"
+                       "https://id.example" "commerce" provider #f #f (lambda () now)
+                       #:enroll-product (lambda (_) #f) #:hosted-status (lambda (_) #f)))
+        (define (get uri [cookie #f])
+          (router (request #"GET" (string->url uri)
+                           (if cookie (list (header #"Cookie" cookie)) '())
+                           (delay '()) #f "127.0.0.1" 443 "127.0.0.1")))
+        (define (location r) (header-value (headers-assq* #"Location" (response-headers r))))
+        (define (cookie r)
+          (car (regexp-split #rx#";" (header-value (headers-assq* #"Set-Cookie" (response-headers r))))))
+        (define inbound (get "/customer/login"))
+        (check-equal? (location inbound) #"https://id.example/authorize")
+        (define callback
+          (get (string-append "/customer/callback?state=" (hash-ref begin 'state) "&code=ok")
+               (cookie inbound)))
+        (check-equal? (response-code callback) 303)
+        (define session-cookie (cookie callback))
+        (set! begin #f)
+        (check-equal? (location (get "/customer/login" session-cookie)) #"/customer")
+        (check-false begin)
+        (check-equal? (location (get "/customer/reauthenticate" session-cookie)) #"https://id.example/authorize")
+        (check-true (hash-ref begin 'reauthenticate)))
       (lambda () (disconnect db)))))

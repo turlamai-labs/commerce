@@ -6,14 +6,35 @@ All notable changes to Commerce are documented here. The format is based on
 
 ## Unreleased
 
+- Show the Alipay QR code on desktop and the app payment link on mobile in
+  the Publy customer portal. After payment is confirmed, guide customers through
+  obtaining a key, connecting an Official Account, and sending their first draft
+  from the browser workbench or the Obsidian plugin.
+
+- Present the Publy offer, purchase status and API key controls in one branded
+  customer portal. Automatically show the hosted status for a single linked account.
+
+- Add an opt-in verified-email Publy purchase and renewal flow in the customer
+  portal, backed by private product enrollment and existing encrypted key delivery.
+
+- Add an isolated Casdoor staging relay for Resend registration and password
+  reset email verification. The relay uses an encrypted SMTP credential and
+  limits sending to one test recipient.
+
 - Write one-time payment notifications with order projection in SQLite schema
   v11. Recover unsent leases, retry definitive non-delivery, and expose
   ambiguous sends and dead letters for audited operator reconciliation.
 
+## [0.1.5] - 2026-12-05
+
+- Deliver encrypted Publy API key replacements through the customer portal.
+  A fresh verified sign-in authorizes recovery after interrupted delivery.
 - Add an opt-in customer portal OIDC edge with browser-bound one-use state,
   PKCE S256, JWKS-backed ID-token verification, local logout and explicit
   reauthentication. Include an isolated Casdoor SQLite service and encrypted
   online backup and restore tooling.
+
+- Publish the package to the Racket package catalog.
 
 ## [0.1.4] - 2026-11-28
 

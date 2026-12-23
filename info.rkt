@@ -9,12 +9,13 @@
     "crypto-lib"
     "db-lib"
     "http-easy-lib"
+    "unix-socket-lib"
     "web-server-lib"
     ["permit" #:version "0.2.1"]))
 (define build-deps '("rackunit-lib" "racket-doc" "scribble-lib"))
 (define pkg-desc
   "Provider-neutral commerce orchestration for independent software")
-(define version "0.1.4")
+(define version "0.1.5")
 (define pkg-authors '(turlamai))
 (define license 'Apache-2.0)
 
