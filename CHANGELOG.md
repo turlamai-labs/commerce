@@ -6,6 +6,9 @@ All notable changes to Commerce are documented here. The format is based on
 
 ## Unreleased
 
+- Add the verified-email session column when opening an older SQLite schema v10
+  database, preserving existing sessions and their verification status.
+
 - Show the Alipay QR code on desktop and the app payment link on mobile in
   the Publy customer portal. After payment is confirmed, guide customers through
   obtaining a key, connecting an Official Account, and sending their first draft
