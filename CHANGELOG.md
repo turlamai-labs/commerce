@@ -21,6 +21,10 @@ All notable changes to Commerce are documented here. The format is based on
   reset email verification. The relay uses an encrypted SMTP credential and
   limits sending to one test recipient.
 
+- Write one-time payment notifications with order projection in SQLite schema
+  v11. Recover unsent leases, retry definitive non-delivery, and expose
+  ambiguous sends and dead letters for audited operator reconciliation.
+
 ## [0.1.5] - 2026-12-05
 
 - Deliver encrypted Publy API key replacements through the customer portal.
