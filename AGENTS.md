@@ -3,7 +3,7 @@
 ## Scope
 
 Commerce is the provider-neutral commercial management plane for the
-TuringLambdaAI product family. It accepts authenticated payment facts, projects
+TurLamAI product family. It accepts authenticated payment facts, projects
 minimal commercial state, and emits auditable rights intents that an explicit
 Permit issuer integration may turn into signed credentials.
 
