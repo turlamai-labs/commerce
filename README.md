@@ -15,14 +15,14 @@ CI and Docker pin the exact source commit. No release is published by this chang
 
 **One commercial truth for every product — payment events in, signed product rights out.**
 
-[![CI](https://github.com/turlamai/commerce/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/commerce/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Stage](https://img.shields.io/badge/stage-M3%20Subs-C15F3C)
+[![CI](https://github.com/turlamai-labs/commerce/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/commerce/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Stage](https://img.shields.io/badge/stage-M3%20Subs-C15F3C)
 
 **English** · [中文](README.zh-CN.md)
 
 Commerce is the provider-neutral commercial management plane for independent
 software. It gives every product one place to create checkout sessions, accept
 and audit payment events, project orders and subscriptions, and turn commercial
-outcomes into signed [Permit](https://github.com/turlamai/permit) rights.
+outcomes into signed [Permit](https://github.com/turlamai-labs/permit) rights.
 
 Commerce is not a payment processor, merchant of record, tax engine, CRM, or
 DRM system. Pancake, ZPAY, app stores, and future providers remain responsible
@@ -66,7 +66,7 @@ catalog](https://pkgs.racket-lang.org/):
 raco pkg install commerce
 
 # or from this repository:
-git clone https://github.com/turlamai/commerce.git
+git clone https://github.com/turlamai-labs/commerce.git
 cd commerce
 raco pkg install --auto --name commerce --link "$PWD"
 
@@ -140,7 +140,7 @@ Permit               -X-> Commerce
 
 See [Architecture](docs/architecture.md) and
 [Family integration](docs/family-integration.md) for the local ownership rules;
-the [family architecture](https://github.com/turlamai/keel/blob/main/docs/family-architecture.md)
+the [family architecture](https://github.com/turlamai-labs/keel/blob/main/docs/family-architecture.md)
 is the canonical five-repository contract.
 
 ## Core vocabulary
@@ -345,8 +345,8 @@ The HTTP edge, claim portal, operator replay/audit and subscription projections
 listed above are implemented surfaces, not remaining TODOs. Their local/fixture
 coverage is distinct from a live provider integration. The gptp-studio
 payment-evidence-derived maintenance window was implemented in
-[merged PR #2](https://github.com/turlamai/commerce/pull/2) (closing
-[issue #1](https://github.com/turlamai/commerce/issues/1)); it is fixture-tested,
+[merged PR #2](https://github.com/turlamai-labs/commerce/pull/2) (closing
+[issue #1](https://github.com/turlamai-labs/commerce/issues/1)); it is fixture-tested,
 not a live checkout. The next release gates are provider admission,
 trusted signing authorization and a real purchase/claim canary.
 [ROADMAP.md](ROADMAP.md) and the

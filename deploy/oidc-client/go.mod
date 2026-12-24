@@ -1,4 +1,4 @@
-module github.com/turlamai/commerce/deploy/oidc-client
+module github.com/turlamai-labs/commerce/deploy/oidc-client
 
 go 1.26.0
 

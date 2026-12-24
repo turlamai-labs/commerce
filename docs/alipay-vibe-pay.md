@@ -6,7 +6,7 @@
 - References: [Vibe Pay](https://aipay.alipay.com/products/vibe-pay),
   [web integration guide](https://aipay.alipay.com/docs/vibe-pay/ai-web-app-payment-qianyi/ai-web-app-payment-integration-guide.html),
   [ADR-0019](decisions/0019-provider-admission.md),
-  [Commerce #23](https://github.com/turlamai/commerce/issues/23).
+  [Commerce #23](https://github.com/turlamai-labs/commerce/issues/23).
 
 ## Implemented bounded slice
 
@@ -132,9 +132,9 @@ raco setup --check-pkg-deps commerce
 ```
 
 The signed synthetic fixture checks the verification boundary, not actual
-Alipay merchant authorization. Issues [#5](https://github.com/turlamai/commerce/issues/5),
-[#10](https://github.com/turlamai/commerce/issues/10) and
-[#4](https://github.com/turlamai/commerce/issues/4) remain independent
+Alipay merchant authorization. Issues [#5](https://github.com/turlamai-labs/commerce/issues/5),
+[#10](https://github.com/turlamai-labs/commerce/issues/10) and
+[#4](https://github.com/turlamai-labs/commerce/issues/4) remain independent
 production release gates.
 
 ## Local checkout and callback drill (no real account needed for code tests)

@@ -1,8 +1,8 @@
 # Hosted entitlement ledger read: internal contract (draft)
 
 This is an **internal read primitive**, not a deployed public endpoint and
-**not** an authorization decision. It is developed under [#21](https://github.com/turlamai/commerce/issues/21)
-for product-hosted services (starting with Publy) and [#27](https://github.com/turlamai/commerce/issues/27).
+**not** an authorization decision. It is developed under [#21](https://github.com/turlamai-labs/commerce/issues/21)
+for product-hosted services (starting with Publy) and [#27](https://github.com/turlamai-labs/commerce/issues/27).
 
 ## Boundary
 
