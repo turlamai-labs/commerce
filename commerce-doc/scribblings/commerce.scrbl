@@ -1247,7 +1247,7 @@ original signed return; no public endpoint or query-only grant is supplied.}
 The complete architecture, provider rules, security model, operations
 contract, and Permit integration are maintained in the repository's
 @filepath{docs/} directory, with the decision records under
-@filepath{docs/decisions/}. @hyperlink["https://github.com/turlamai/commerce"]{github.com/turlamai/commerce}
+@filepath{docs/decisions/}. @hyperlink["https://github.com/turlamai-labs/commerce"]{github.com/turlamai-labs/commerce}
 hosts the source and the issue tracker.
 
 @section{Prepaid order reconciliation}
@@ -1282,4 +1282,4 @@ expiry instant for the half-open prepaid service interval.}
 
 @defmodule[commerce/nowpay-direct/issuer]
 
-@racket[make-nowpay-direct-issuer] assembles the explicit isolated issuer with a client, private SQLite connection, reviewed service/product/edition, Permit key and trust store. @racket[authorize-nowpay-direct] accepts one versioned service/buyer/nonce request; it actively queries the provider itself and returns fresh request-bound signed Permit evidence only for valid duration access. The public HTTP edge cannot provide an ALLOW response or write the issuer database. No refund-write API is supplied. See @hyperlink["https://github.com/turlamai/commerce/blob/main/docs/nowpay-direct.md"]{the Direct deployment and failure contract} and ADR-0027 for socket ACLs, replay, privacy and remaining live acceptance.
+@racket[make-nowpay-direct-issuer] assembles the explicit isolated issuer with a client, private SQLite connection, reviewed service/product/edition, Permit key and trust store. @racket[authorize-nowpay-direct] accepts one versioned service/buyer/nonce request; it actively queries the provider itself and returns fresh request-bound signed Permit evidence only for valid duration access. The public HTTP edge cannot provide an ALLOW response or write the issuer database. No refund-write API is supplied. See @hyperlink["https://github.com/turlamai-labs/commerce/blob/main/docs/nowpay-direct.md"]{the Direct deployment and failure contract} and ADR-0027 for socket ACLs, replay, privacy and remaining live acceptance.

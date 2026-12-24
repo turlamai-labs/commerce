@@ -1,7 +1,7 @@
 # ADR-0021 (proposed): Product-neutral hosted-service entitlement bridge
 
 - Status: **proposal / interface design only**, not a shipped Commerce API.
-- Consumer pilot: [Publy #17](https://github.com/turlamai/publy/issues/17), [Commerce #21](https://github.com/turlamai/commerce/issues/21)
+- Consumer pilot: [Publy #17](https://github.com/turlamai-labs/publy/issues/17), [Commerce #21](https://github.com/turlamai-labs/commerce/issues/21)
 - Date: 2026-10-30
 
 ## Problem

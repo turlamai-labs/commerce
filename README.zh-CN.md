@@ -15,13 +15,13 @@
 
 **所有产品，共用一份商业真相——支付事件进入，签名产品权益输出。**
 
-[![CI](https://github.com/turlamai/commerce/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai/commerce/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Stage](https://img.shields.io/badge/stage-M3%20Subs-C15F3C)
+[![CI](https://github.com/turlamai-labs/commerce/actions/workflows/ci.yml/badge.svg)](https://github.com/turlamai-labs/commerce/actions/workflows/ci.yml) ![Racket](https://img.shields.io/badge/Racket-9F1D20?logo=racket&logoColor=white) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE) ![Stage](https://img.shields.io/badge/stage-M3%20Subs-C15F3C)
 
 [English](README.md) · **中文**
 
 Commerce 是面向独立软件产品家族的渠道中立商业管理面。所有产品通过同一处
 创建结账、接收并审计支付事件、投影订单与订阅状态，再把商业结果变成由
-[Permit](https://github.com/turlamai/permit) 签发的产品权益。
+[Permit](https://github.com/turlamai-labs/permit) 签发的产品权益。
 
 Commerce 不是支付机构、Merchant of Record、税务引擎、CRM 或 DRM。
 Pancake、ZPAY、应用商店与未来渠道负责资金流转；Permit 负责可在本地验证的
@@ -59,7 +59,7 @@ Commerce 已发布到 [Racket 官方包目录](https://pkgs.racket-lang.org/)：
 raco pkg install commerce
 
 # 或从本仓库安装：
-git clone https://github.com/turlamai/commerce.git
+git clone https://github.com/turlamai-labs/commerce.git
 cd commerce
 raco pkg install --auto --name commerce --link "$PWD"
 
@@ -126,7 +126,7 @@ Permit               -X-> Commerce
 ```
 
 本仓边界见[架构](docs/architecture.md)与[家族集成](docs/family-integration.md)；
-[五仓家族架构](https://github.com/turlamai/keel/blob/main/docs/family-architecture.md)
+[五仓家族架构](https://github.com/turlamai-labs/keel/blob/main/docs/family-architecture.md)
 是跨仓依赖、职责与发布顺序的唯一权威来源。
 
 ## 核心词汇
@@ -295,8 +295,8 @@ Racket 服务端签名下单、主动查单验签、严格异步通知及 SQLite
 
 上述 HTTP 边界、领取门户、运营重放/审计、订阅投影已是实现面，不再列为 TODO；
 本地/fixture 覆盖与真实渠道集成证据分别记录。gptp-studio 的
-「根据支付时间计算维护更新窗」已由[合并的 PR #2](https://github.com/turlamai/commerce/pull/2)
-实现并关闭 [issue #1](https://github.com/turlamai/commerce/issues/1)，但这仍是
+「根据支付时间计算维护更新窗」已由[合并的 PR #2](https://github.com/turlamai-labs/commerce/pull/2)
+实现并关闭 [issue #1](https://github.com/turlamai-labs/commerce/issues/1)，但这仍是
 夹具验证，不是真实渠道订单。下一步必须验证商户准入、可信签发和真实购买与领取，
 以 [ROADMAP.md](ROADMAP.md) 和[发布证据清单](docs/release-checklist.md)
 作为放行依据。

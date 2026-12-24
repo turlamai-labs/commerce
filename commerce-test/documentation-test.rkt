@@ -44,7 +44,7 @@
                target)))))
 
 (define canonical-family-url
-  "https://github.com/turlamai/keel/blob/main/docs/family-architecture.md")
+  "https://github.com/turlamai-labs/keel/blob/main/docs/family-architecture.md")
 
 ;; The storage schema advances independently of the prose. Tie the headline
 ;; schema number in both READMEs to the single source of truth in

@@ -43,7 +43,7 @@ racket examples/customer-portal-service.rkt /path/to/isolated-commerce.db \
 
 ## Publy Key 交付
 
-在同一 Unix 主机按 [Publy 部署指南](https://github.com/turlamai/publy/blob/main/deploy/README.zh-CN.md#可选的客户-api-key-恢复)
+在同一 Unix 主机按 [Publy 部署指南](https://github.com/turlamai-labs/publy/blob/main/deploy/README.zh-CN.md#可选的客户-api-key-恢复)
 配置访问受限的 socket。用 `commerce/hosted-replay/sqlite` 的
 `initialize-sqlite-hosted-replay-store!` 初始化独立 nonce 数据库，并在重启后保留。
 在 `customer-portal-service.rkt` 的位置参数之前传入以下选项。

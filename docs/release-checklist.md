@@ -1,6 +1,6 @@
 # Commerce release evidence and go-live gates
 
-**Status: not a production-readiness certificate.** A green test suite, simulated checkout, or successful container build cannot substitute for verified provider eligibility, deployed signer evidence, or an approved live purchase. [#10](https://github.com/turlamai/commerce/issues/10) completed the verified-evidence implementation; its deployment checks below remain required. Merchant admission [#5](https://github.com/turlamai/commerce/issues/5) and the live journey [#4](https://github.com/turlamai/commerce/issues/4) remain separate gates.
+**Status: not a production-readiness certificate.** A green test suite, simulated checkout, or successful container build cannot substitute for verified provider eligibility, deployed signer evidence, or an approved live purchase. [#10](https://github.com/turlamai-labs/commerce/issues/10) completed the verified-evidence implementation; its deployment checks below remain required. Merchant admission [#5](https://github.com/turlamai-labs/commerce/issues/5) and the live journey [#4](https://github.com/turlamai-labs/commerce/issues/4) remain separate gates.
 
 This is the single place to record *release evidence requirements*, not a duplicate of protocol contracts. Definitions and threat models live in [security](security.md), [provider contract](provider-contract.md), [Permit integration](permit-integration.md), [operations](operations.md), [runbook](runbook.md), [deployment](../deploy/README.md), and [ADR-0020](decisions/0020-split-service-roles.md).
 
