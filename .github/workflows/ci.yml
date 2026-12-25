@@ -78,6 +78,11 @@ jobs:
       - name: Select Racket ${{ matrix.racket-version }}
         shell: bash
         run: echo "$HOME/tools/racket-${{ matrix.racket-version }}/bin" >> "$GITHUB_PATH"
+      # The runner's Racket installation persists between jobs; drop the packages
+      # of earlier runs so the pinned sources are installed fresh.
+      - name: Remove packages left by earlier runs
+        shell: bash
+        run: raco pkg remove --batch --force --skip-installed permit commerce
       # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
