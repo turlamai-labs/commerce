@@ -36,9 +36,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        # macos-vmpal: the organization's Apple-silicon self-hosted runner.
+        os: [ubuntu-latest, windows-latest, macos-vmpal]
         racket-version: ["9.0", "9.3"]
-    runs-on: ${{ matrix.os }}
+    # Fork pull requests never run on the self-hosted macOS runner.
+    if: ${{ matrix.os != 'macos-vmpal' || github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ${{ matrix.os == 'macos-vmpal' && fromJSON('["self-hosted", "macos-vmpal"]') || matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
