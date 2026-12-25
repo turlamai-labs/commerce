@@ -36,7 +36,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         racket-version: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
     steps:
@@ -44,6 +44,40 @@ jobs:
       - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
         with:
           version: ${{ matrix.racket-version }}
+      # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
+      - name: Checkout pinned Permit source
+        shell: bash
+        run: |
+          git clone --no-checkout https://github.com/turlamai-labs/permit.git "$RUNNER_TEMP/permit-src"
+          git -C "$RUNNER_TEMP/permit-src" checkout --detach a8620563a3ac8841895865c225037777a252a275
+          test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
+      - name: Install pinned Permit package
+        shell: bash
+        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
+      - name: Install package
+        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
+      - name: Compile
+        run: raco make commerce/main.rkt commerce/provider.rkt commerce/journal.rkt commerce/storage.rkt commerce/storage/sqlite.rkt commerce/pancake.rkt commerce/permit.rkt commerce/issuer.rkt commerce/operator.rkt commerce/health.rkt commerce/log.rkt commerce/server.rkt commerce/private/service-role.rkt commerce-doc/scribblings/commerce.scrbl examples/service.rkt
+      - name: Test
+        run: raco test -p commerce
+
+  # Hosted macOS minutes are exhausted on the free plan. The macOS legs run on
+  # the organization's Apple-silicon self-hosted runner, never for fork pull requests.
+  test-macos:
+    timeout-minutes: 20
+    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
+    strategy:
+      fail-fast: false
+      matrix:
+        racket-version: ["9.0", "9.3"]
+    runs-on: [self-hosted, macos-vmpal]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # The runner reaches mirror.racket-lang.org but not download.racket-lang.org, and
+      # setup-racket needs passwordless sudo on macOS, so Racket is preinstalled on it.
+      - name: Select Racket ${{ matrix.racket-version }}
+        shell: bash
+        run: echo "$HOME/tools/racket-${{ matrix.racket-version }}/bin" >> "$GITHUB_PATH"
       # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
