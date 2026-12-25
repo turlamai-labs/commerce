@@ -82,7 +82,10 @@ jobs:
       # of earlier runs so the pinned sources are installed fresh.
       - name: Remove packages left by earlier runs
         shell: bash
-        run: raco pkg remove --batch --force --skip-installed permit commerce
+        run: |
+          for scope in installation user; do
+            raco pkg uninstall --force --batch --no-setup --scope "$scope" permit commerce 2>/dev/null || true
+          done
       # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
