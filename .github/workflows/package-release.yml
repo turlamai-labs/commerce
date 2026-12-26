@@ -12,16 +12,13 @@ permissions:
 jobs:
   package:
     if: github.event_name != 'workflow_run' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
-      - uses: Bogdanp/setup-racket@v1.14
-        with:
-          version: '9.3'
       - name: Install the CI-pinned Permit dependency
         run: raco pkg install --auto --batch --no-docs --name permit https://github.com/turlamai-labs/permit.git#a8620563a3ac8841895865c225037777a252a275
       - name: Build committed source archive
@@ -42,7 +39,7 @@ jobs:
   publish:
     if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_run'
     needs: package
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     concurrency:
       group: commerce-release-publication
       cancel-in-progress: false

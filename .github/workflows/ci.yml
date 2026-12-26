@@ -18,7 +18,7 @@ concurrency:
 jobs:
   oidc-client:
     timeout-minutes: 8
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     defaults:
       run:
         working-directory: deploy/oidc-client
@@ -36,15 +36,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
+        os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
         racket-version: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
-        with:
-          version: ${{ matrix.racket-version }}
-      # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
         run: |
@@ -105,13 +101,9 @@ jobs:
 
   quality:
     timeout-minutes: 10
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
-        with:
-          version: "9.3"
-      # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
         run: |
@@ -140,12 +132,9 @@ jobs:
   latest-permit-compatibility:
     # Intentionally floating: proves compatibility, not release reproducibility.
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
-        with:
-          version: "9.3"
       - name: Install latest Permit package
         run: raco pkg install --auto --no-docs --name permit https://github.com/turlamai-labs/permit.git
       - name: Install Commerce package
@@ -155,7 +144,7 @@ jobs:
 
   docker-build:
     timeout-minutes: 25
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build service without live secrets
@@ -163,7 +152,7 @@ jobs:
 
   split-permissions-preflight:
     timeout-minutes: 5
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Exercise permission gate using disposable identities and dummy files
@@ -195,12 +184,9 @@ jobs:
   permit-release-compatibility:
     # Qualify the exact published archive without changing the deployed pin.
     timeout-minutes: 20
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
-        with:
-          version: "9.3"
       - name: Download and verify Permit v0.2.2 source archive
         shell: bash
         run: |
