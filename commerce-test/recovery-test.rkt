@@ -64,7 +64,7 @@
 
   (define-values (issuer-private-key issuer-public-key)
     (generate-ed25519-keypair))
-  (define issuer-name "com.turinglambdaai")
+  (define issuer-name "com.turlamai")
   (define trust-store
     (jsexpr->trust-store
      (hasheq 'protocol "permit-trust-store"

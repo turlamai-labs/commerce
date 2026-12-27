@@ -15,7 +15,7 @@
          file/sha1)
 
 (define usd-29 (money "USD" 2900))
-(define issuer-name "com.turinglambdaai")
+(define issuer-name "com.turlamai")
 (define-values (private-key public-key) (generate-ed25519-keypair))
 (define-values (_wrong-private wrong-public) (generate-ed25519-keypair))
 

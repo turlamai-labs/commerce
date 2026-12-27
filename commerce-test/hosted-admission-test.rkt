@@ -13,7 +13,7 @@
          file/sha1
          racket/file)
 
-(define issuer-name "com.turinglambdaai")
+(define issuer-name "com.turlamai")
 (define price (money "USD" 2900))
 (define-values (private-key public-key) (generate-ed25519-keypair))
 (define trust

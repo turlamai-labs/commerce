@@ -71,7 +71,7 @@
     (jsexpr->trust-store
      (hasheq 'protocol "permit-trust-store"
              'version 1
-             'issuer "com.turinglambdaai"
+             'issuer "com.turlamai"
              'keys
              (hasheq 'test-2026
                      (hasheq 'algorithm "Ed25519"
@@ -253,7 +253,7 @@
              #:grants
              (list (make-permit-grant-policy
                     #:products '("taskly"))))))
-          #:issuer "com.turinglambdaai"
+          #:issuer "com.turlamai"
           #:private-key claim-private-key
           #:key-id "test-2026"
           #:trust-store claim-trust-store

@@ -18,7 +18,7 @@
    key #:service-id service
    #:method method #:path path
    #:timestamp timestamp #:nonce nonce
-   #:issuer "com.turinglambdaai"
+   #:issuer "com.turlamai"
    #:subject-type "account" #:subject-id subject
    #:offer-id "taskly-pro-lifetime" #:product-id product
    #:body body))
@@ -39,7 +39,7 @@
                 [authorizer
                  (lambda (id issuer type subj offer prod)
                    (and (equal? id "publy-backend")
-                        (equal? issuer "com.turinglambdaai")
+                        (equal? issuer "com.turlamai")
                         (equal? type "account")
                         (equal? subj "customer-a")
                         (equal? offer "taskly-pro-lifetime")
@@ -48,7 +48,7 @@
   (verify-hosted-service-request
    #:service-id service #:method method #:path path
    #:timestamp timestamp #:nonce nonce
-   #:issuer "com.turinglambdaai" #:subject-type "account"
+   #:issuer "com.turlamai" #:subject-type "account"
    #:subject-id subject #:offer-id "taskly-pro-lifetime"
    #:product-id product #:body body #:mac mac
    #:resolve-key resolver #:allow-scope authorizer

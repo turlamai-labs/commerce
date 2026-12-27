@@ -23,7 +23,7 @@
           'key_file (path->string key-path)
           'scopes
           (list
-           (hasheq 'issuer "com.turinglambdaai"
+           (hasheq 'issuer "com.turlamai"
                    'subject_type "account"
                    'subject_id subject
                    'offer_id "publy-pro"
@@ -43,7 +43,7 @@
      (let ([registry (read-hosted-service-registry config)])
        (define (allow id subject offer product)
          (hosted-service-registry-allow-scope
-          registry id "com.turinglambdaai" "account"
+          registry id "com.turlamai" "account"
           subject offer product))
        (check-equal?
         (hosted-service-registry-resolve-key registry "publy-backend")

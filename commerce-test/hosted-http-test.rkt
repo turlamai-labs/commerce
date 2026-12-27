@@ -15,7 +15,7 @@
 (define trust
   (jsexpr->trust-store
    (hasheq 'protocol "permit-trust-store"
-           'version 1 'issuer "com.turinglambdaai"
+           'version 1 'issuer "com.turlamai"
            'keys
            (hasheq 'test-2026
                    (hasheq 'algorithm "Ed25519"
@@ -26,7 +26,7 @@
 (define key (make-bytes 32 77))
 (define body
   (jsexpr->bytes
-   (hasheq 'issuer "com.turinglambdaai"
+   (hasheq 'issuer "com.turlamai"
            'subject_type "account"
            'subject_id "customer-a"
            'offer_id "taskly-pro-lifetime"
@@ -52,7 +52,7 @@
         #:allow-scope
         (lambda (service issuer type subject offer product)
           (and (equal? service "publy-backend")
-               (equal? issuer "com.turinglambdaai")
+               (equal? issuer "com.turlamai")
                (equal? type "account")
                (equal? subject "customer-a")
                (equal? offer "taskly-pro-lifetime")
@@ -80,7 +80,7 @@
           key #:service-id "publy-backend"
           #:method "POST" #:path "/v1/hosted/proof"
           #:timestamp 1000 #:nonce nonce
-          #:issuer "com.turinglambdaai"
+          #:issuer "com.turlamai"
           #:subject-type "account"
           #:subject-id "customer-a"
           #:offer-id "taskly-pro-lifetime"
@@ -128,7 +128,7 @@
 (test-case "duplicate JSON member, new fields and malformed bodies deny"
   (with-endpoint
    (lambda (endpoint)
-     (define duplicate #"{\"issuer\":\"com.turinglambdaai\",\"issuer\":\"other\"}")
+     (define duplicate #"{\"issuer\":\"com.turlamai\",\"issuer\":\"other\"}")
      (define extra
        (bytes-append (subbytes body 0 (sub1 (bytes-length body)))
                      #",\"paid\":true}"))
@@ -145,7 +145,7 @@
    (lambda (endpoint)
      (define revised
        (jsexpr->bytes
-        (hasheq 'issuer "com.turinglambdaai"
+        (hasheq 'issuer "com.turlamai"
                 'subject_type "account" 'subject_id "customer-a"
                 'offer_id "taskly-pro-lifetime" 'product_id "taskly"
                 'minimum_revision 1
@@ -156,7 +156,7 @@
          key #:service-id "publy-backend"
          #:method "POST" #:path "/v1/hosted/proof"
          #:timestamp 1000 #:nonce "unique_nonce_value_002"
-         #:issuer "com.turinglambdaai" #:subject-type "account"
+         #:issuer "com.turlamai" #:subject-type "account"
          #:subject-id "customer-a" #:offer-id "taskly-pro-lifetime"
          #:product-id "taskly" #:body revised)))
      (define-values (status response)
@@ -183,7 +183,7 @@
          key #:service-id "publy-backend"
          #:method "POST" #:path "/v1/hosted/proof"
          #:timestamp 1000 #:nonce "unique_nonce_value_004"
-         #:issuer "com.turinglambdaai" #:subject-type "account"
+         #:issuer "com.turlamai" #:subject-type "account"
          #:subject-id "customer-b" #:offer-id "taskly-pro-lifetime"
          #:product-id "taskly" #:body unauthorized-body)))
      (define-values (forbidden-status _forbidden)

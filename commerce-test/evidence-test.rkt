@@ -79,7 +79,7 @@
                               (list taskly-policy)
                               #:deleted-offer-ids '("taskly-pro-lifetime")))
 
-(define issuer-name "com.turinglambdaai")
+(define issuer-name "com.turlamai")
 (define key-id "test-2026")
 
 (define trust-store
