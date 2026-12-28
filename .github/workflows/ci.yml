@@ -49,9 +49,9 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
       - name: Install pinned Permit package
         shell: bash
-        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
+        run: raco pkg install --skip-installed --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
       - name: Install package
-        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --no-docs --name commerce "${{ github.workspace }}"
       - name: Compile
         run: raco make commerce/main.rkt commerce/provider.rkt commerce/journal.rkt commerce/storage.rkt commerce/storage/sqlite.rkt commerce/pancake.rkt commerce/permit.rkt commerce/issuer.rkt commerce/operator.rkt commerce/health.rkt commerce/log.rkt commerce/server.rkt commerce/private/service-role.rkt commerce-doc/scribblings/commerce.scrbl examples/service.rkt
       - name: Test
@@ -91,9 +91,9 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
       - name: Install pinned Permit package
         shell: bash
-        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
+        run: raco pkg install --skip-installed --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
       - name: Install package
-        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --no-docs --name commerce "${{ github.workspace }}"
       - name: Compile
         run: raco make commerce/main.rkt commerce/provider.rkt commerce/journal.rkt commerce/storage.rkt commerce/storage/sqlite.rkt commerce/pancake.rkt commerce/permit.rkt commerce/issuer.rkt commerce/operator.rkt commerce/health.rkt commerce/log.rkt commerce/server.rkt commerce/private/service-role.rkt commerce-doc/scribblings/commerce.scrbl examples/service.rkt
       - name: Test
@@ -112,9 +112,9 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
       - name: Install pinned Permit package
         shell: bash
-        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
+        run: raco pkg install --skip-installed --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
       - name: Install package with documentation
-        run: raco pkg install --auto --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --name commerce "${{ github.workspace }}"
       - name: Check declared package dependencies
         run: raco setup --check-pkg-deps commerce
       - name: Build reference manual
@@ -136,9 +136,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Install latest Permit package
-        run: raco pkg install --auto --no-docs --name permit https://github.com/turlamai-labs/permit.git
+        run: raco pkg install --skip-installed --auto --no-docs --name permit https://github.com/turlamai-labs/permit.git
       - name: Install Commerce package
-        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --no-docs --name commerce "${{ github.workspace }}"
       - name: Test latest Permit integration
         run: raco test -p commerce
 
@@ -195,10 +195,10 @@ jobs:
           cd "$RUNNER_TEMP/permit-release"
           curl --fail --location --retry 3 --output permit-0.2.2.zip https://github.com/turlamai-labs/permit/releases/download/v0.2.2/permit-0.2.2.zip
           echo '18421486146025d868e73caddcf7ad6f69aa3dfe967d7d8113fe4e37ee643639  permit-0.2.2.zip' | sha256sum -c -
-          raco pkg install --copy --auto --batch --no-docs --name permit permit-0.2.2.zip
+          raco pkg install --skip-installed --copy --auto --batch --no-docs --name permit permit-0.2.2.zip
       - name: Test Commerce with the verified release
         shell: bash
         run: |
-          raco pkg install --auto --batch --no-docs --name commerce "$GITHUB_WORKSPACE"
+          raco pkg install --skip-installed --auto --batch --no-docs --name commerce "$GITHUB_WORKSPACE"
           raco test -p commerce
           raco setup --check-pkg-deps commerce
