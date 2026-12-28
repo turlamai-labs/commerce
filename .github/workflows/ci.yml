@@ -173,9 +173,9 @@ jobs:
         run: |
           set -euo pipefail
           bash -n deploy/check-split-permissions.sh
-          sudo groupadd --system commerce-shared
-          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-edge
-          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-issuer
+          sudo groupadd -f --system commerce-shared
+          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-edge 2>/dev/null || sudo usermod --gid commerce-shared --shell /usr/sbin/nologin commerce-edge
+          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-issuer 2>/dev/null || sudo usermod --gid commerce-shared --shell /usr/sbin/nologin commerce-issuer
           work=$(mktemp -d)
           trap 'sudo rm -rf -- "$work"' EXIT
           chmod 755 "$work"
