@@ -39,13 +39,15 @@ jobs:
         os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
         racket-version: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
-    env:
-      # Isolate this job's Racket user scope: self-hosted runners are
-      # persistent and shared across repos, so package state (e.g. publy's
-      # linked .deps/permit) would otherwise leak between jobs.
-      PLTUSERHOME: ${{ runner.temp }}/plt-user-home
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Isolate this job's Racket user scope: self-hosted runners are
+      # persistent and shared across repos, so package state (e.g. publy's
+      # linked .deps/permit) would otherwise leak between jobs. The runner
+      # context is not available in job-level env, so export at runtime.
+      - name: Isolate Racket user scope
+        shell: bash
+        run: echo "PLTUSERHOME=$RUNNER_TEMP/plt-user-home" >> "$GITHUB_ENV"
       - name: Checkout pinned Permit source
         shell: bash
         run: |
@@ -72,13 +74,15 @@ jobs:
       matrix:
         racket-version: ["9.0", "9.3"]
     runs-on: [self-hosted, macos-vmpal]
-    env:
-      # Isolate this job's Racket user scope: self-hosted runners are
-      # persistent and shared across repos, so package state (e.g. publy's
-      # linked .deps/permit) would otherwise leak between jobs.
-      PLTUSERHOME: ${{ runner.temp }}/plt-user-home
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      # Isolate this job's Racket user scope: self-hosted runners are
+      # persistent and shared across repos, so package state (e.g. publy's
+      # linked .deps/permit) would otherwise leak between jobs. The runner
+      # context is not available in job-level env, so export at runtime.
+      - name: Isolate Racket user scope
+        shell: bash
+        run: echo "PLTUSERHOME=$RUNNER_TEMP/plt-user-home" >> "$GITHUB_ENV"
       # The runner reaches mirror.racket-lang.org but not download.racket-lang.org, and
       # setup-racket needs passwordless sudo on macOS, so Racket is preinstalled on it.
       - name: Select Racket ${{ matrix.racket-version }}
