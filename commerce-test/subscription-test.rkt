@@ -32,7 +32,7 @@
   (make-permit-policy-catalog
    (list taskly-subscription) (list taskly-policy)))
 
-(define issuer-name "com.turinglambdaai")
+(define issuer-name "com.turlamai")
 (define key-id "test-2026")
 
 (define-values (private-key public-key) (generate-ed25519-keypair))

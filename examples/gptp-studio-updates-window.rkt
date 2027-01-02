@@ -71,7 +71,7 @@
    (prepare-permit-snapshot
     catalog
     (car intents)
-    #:issuer "com.turinglambdaai.gptp-studio"
+    #:issuer "com.turlamai.gptp-studio"
     #:credential-id "cred-gptp-001-r0"
     #:entitlement-id "ent-gptp-001"
     #:issued-at "2026-10-16T00:05:00Z"
@@ -85,7 +85,7 @@
    (prepare-permit-snapshot
     catalog
     (car intents)
-    #:issuer "com.turinglambdaai.gptp-studio"
+    #:issuer "com.turlamai.gptp-studio"
     #:credential-id "cred-gptp-001-r0"
     #:entitlement-id "ent-gptp-001"
     #:issued-at "2026-10-16T00:05:00Z"

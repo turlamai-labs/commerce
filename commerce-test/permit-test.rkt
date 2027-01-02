@@ -79,7 +79,7 @@
     (prepare-permit-snapshot
      catalog
      (intent 'grant)
-     #:issuer "com.turinglambdaai"
+     #:issuer "com.turlamai"
      #:credential-id "cred-taskly-001-r0"
      #:entitlement-id "ent-taskly-001"
      #:issued-at "2026-10-17T03:00:00Z"))
@@ -104,7 +104,7 @@
   (check-equal? (hash-ref snapshot 'credential_id) "cred-taskly-001-r0")
   (check-equal? (hash-ref snapshot 'entitlement_id) "ent-taskly-001")
   (check-equal? (hash-ref snapshot 'revision) 0)
-  (check-equal? (hash-ref snapshot 'issuer) "com.turinglambdaai")
+  (check-equal? (hash-ref snapshot 'issuer) "com.turlamai")
   (check-equal? (hash-ref snapshot 'issued_at) "2026-10-17T03:00:00Z")
   (check-equal? (hash-ref snapshot 'subject)
                 (hasheq 'type "person"
@@ -126,7 +126,7 @@
    (prepare-permit-snapshot
     catalog
     (intent 'grant)
-    #:issuer "com.turinglambdaai"
+    #:issuer "com.turlamai"
     #:credential-id "cred-taskly-001-r0"
     #:entitlement-id "ent-taskly-001"
     #:issued-at "2026-10-17T03:00:00Z")))
@@ -136,7 +136,7 @@
     (prepare-permit-snapshot
      catalog
      (intent 'grant)
-     #:issuer "com.turinglambdaai"
+     #:issuer "com.turlamai"
      #:credential-id "cred-taskly-001-r0"
      #:entitlement-id "ent-taskly-001"
      #:issued-at "2026-10-17T03:00:00Z"))
@@ -145,7 +145,7 @@
     (prepare-permit-snapshot
      catalog
      (intent 'withdraw)
-     #:issuer "com.turinglambdaai"
+     #:issuer "com.turlamai"
      #:credential-id "cred-taskly-001-r1"
      #:entitlement-id "ent-taskly-001"
      #:issued-at "2026-10-18T03:00:00Z"
@@ -171,7 +171,7 @@
      (prepare-permit-snapshot
       catalog
       (intent 'grant)
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-taskly-001-r0"
       #:entitlement-id "ent-taskly-001"
       #:issued-at "2026-10-17T03:00:00Z")))
@@ -182,7 +182,7 @@
     (prepare-permit-snapshot
      catalog
      (intent 'withdraw)
-     #:issuer "com.turinglambdaai"
+     #:issuer "com.turlamai"
      #:credential-id "cred-taskly-001-r1"
      #:entitlement-id "ent-taskly-001"
      #:issued-at "2026-10-18T03:00:00Z"
@@ -231,7 +231,7 @@
     (prepare-permit-snapshot
      mutable-catalog
      (intent 'grant #:offer-id "taskly-mutation-safe")
-     #:issuer "com.turinglambdaai"
+     #:issuer "com.turlamai"
      #:credential-id "cred-mutation-safe"
      #:entitlement-id "ent-mutation-safe"
      #:issued-at "2026-10-17T03:00:00Z"))
@@ -249,7 +249,7 @@
    (lambda ()
      (prepare-permit-snapshot
       catalog (intent 'withdraw)
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-taskly-001-r1"
       #:entitlement-id "ent-taskly-001"
       #:issued-at "2026-10-18T03:00:00Z")))
@@ -258,7 +258,7 @@
    (lambda ()
      (prepare-permit-snapshot
       catalog (intent 'grant)
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-taskly-001-r1"
       #:entitlement-id "ent-taskly-001"
       #:issued-at "2026-10-18T03:00:00Z"
@@ -268,7 +268,7 @@
     (permit-snapshot-request-payload
      (prepare-permit-snapshot
       catalog (intent 'grant)
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-taskly-001-r0"
       #:entitlement-id "ent-taskly-001"
       #:issued-at "2026-10-17T03:00:00Z")))
@@ -289,7 +289,7 @@
      (lambda ()
        (prepare-permit-snapshot
         catalog (intent 'withdraw)
-        #:issuer "com.turinglambdaai"
+        #:issuer "com.turlamai"
         #:credential-id "cred-taskly-001-r1"
         #:entitlement-id "ent-taskly-001"
         #:issued-at "2026-10-18T03:00:00Z"
@@ -301,7 +301,7 @@
    (lambda ()
      (prepare-permit-snapshot
       catalog (intent 'grant #:offer-id "never-known")
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-unknown"
       #:entitlement-id "ent-unknown"
       #:issued-at "2026-10-17T03:00:00Z")))
@@ -310,7 +310,7 @@
    (lambda ()
      (prepare-permit-snapshot
       catalog (intent 'grant #:offer-id "taskly-legacy-deleted")
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-deleted"
       #:entitlement-id "ent-deleted"
       #:issued-at "2026-10-17T03:00:00Z"))))
@@ -319,7 +319,7 @@
   (define request
     (prepare-permit-snapshot
      catalog (intent 'grant #:offer-id "taskly-pro-lifetime")
-     #:issuer "com.turinglambdaai"
+     #:issuer "com.turlamai"
      #:credential-id "cred-pinned"
      #:entitlement-id "ent-pinned"
      #:issued-at "2026-10-17T03:00:00Z"))
@@ -369,7 +369,7 @@
    (lambda ()
      (prepare-permit-snapshot
       catalog (intent 'grant)
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-invalid-time"
       #:entitlement-id "ent-invalid-time"
       #:issued-at "not-a-time")))
@@ -378,7 +378,7 @@
    (lambda ()
      (prepare-permit-snapshot
       catalog (intent 'replace)
-      #:issuer "com.turinglambdaai"
+      #:issuer "com.turlamai"
       #:credential-id "cred-unsupported-action"
       #:entitlement-id "ent-unsupported-action"
       #:issued-at "2026-10-17T03:00:00Z"))))
@@ -437,7 +437,7 @@
     (prepare-permit-snapshot
      gptp-catalog
      (intent 'grant #:offer-id "gptp-studio-pro-perpetual")
-     #:issuer "com.turinglambdaai.gptp-studio"
+     #:issuer "com.turlamai.gptp-studio"
      #:credential-id "cred-gptp-001-r0"
      #:entitlement-id "ent-gptp-001"
      #:issued-at "2026-10-16T00:05:00Z"
@@ -454,7 +454,7 @@
    (prepare-permit-snapshot
     gptp-catalog
     (intent 'grant #:offer-id "gptp-studio-pro-perpetual")
-    #:issuer "com.turinglambdaai.gptp-studio"
+    #:issuer "com.turlamai.gptp-studio"
     #:credential-id "cred-gptp-001-r0"
     #:entitlement-id "ent-gptp-001"
     #:issued-at "2026-10-16T00:05:00Z"
@@ -467,7 +467,7 @@
      (prepare-permit-snapshot
       gptp-catalog
       (intent 'grant #:offer-id "gptp-studio-pro-perpetual")
-      #:issuer "com.turinglambdaai.gptp-studio"
+      #:issuer "com.turlamai.gptp-studio"
       #:credential-id "cred-gptp-001-r0"
       #:entitlement-id "ent-gptp-001"
       #:issued-at "2026-10-16T00:05:00Z"))))
@@ -497,7 +497,7 @@
                (prepare-permit-snapshot
                 gptp-catalog
                 (intent 'grant #:offer-id "gptp-studio-pro-perpetual")
-                #:issuer "com.turinglambdaai.gptp-studio"
+                #:issuer "com.turlamai.gptp-studio"
                 #:credential-id "cred-gptp-001-r0"
                 #:entitlement-id "ent-gptp-001"
                 #:issued-at "2026-10-16T00:05:00Z"
@@ -508,7 +508,7 @@
     (prepare-permit-snapshot
      gptp-catalog
      (intent 'grant #:offer-id "gptp-studio-pro-perpetual")
-     #:issuer "com.turinglambdaai.gptp-studio"
+     #:issuer "com.turlamai.gptp-studio"
      #:credential-id "cred-gptp-001-r0"
      #:entitlement-id "ent-gptp-001"
      #:issued-at "2026-10-16T00:05:00Z"
@@ -518,7 +518,7 @@
     (prepare-permit-snapshot
      gptp-catalog
      (intent 'withdraw #:offer-id "gptp-studio-pro-perpetual")
-     #:issuer "com.turinglambdaai.gptp-studio"
+     #:issuer "com.turlamai.gptp-studio"
      #:credential-id "cred-gptp-001-r1"
      #:entitlement-id "ent-gptp-001"
      #:issued-at "2026-11-01T00:00:00Z"
