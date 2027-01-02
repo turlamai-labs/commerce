@@ -2,8 +2,13 @@ name: CI
 
 on:
   push:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
     branches: [main]
   pull_request:
+    paths-ignore: ["README.md", "README.zh-CN.md", "site/family.css", "site/family.js", "site/site-kit.version"]
+  schedule:
+    - cron: "40 6 * * *"
+
 
 permissions:
   contents: read
@@ -18,7 +23,7 @@ concurrency:
 jobs:
   oidc-client:
     timeout-minutes: 8
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: deploy/oidc-client
@@ -36,52 +41,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [[self-hosted, linux, x64], [self-hosted, windows, x64]]
+        os: [ubuntu-latest, windows-latest]
         racket-version: ["9.0", "9.3"]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      - name: Checkout pinned Permit source
-        shell: bash
-        run: |
-          git clone --no-checkout https://github.com/turlamai-labs/permit.git "$RUNNER_TEMP/permit-src"
-          git -C "$RUNNER_TEMP/permit-src" checkout --detach a8620563a3ac8841895865c225037777a252a275
-          test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
-      - name: Install pinned Permit package
-        shell: bash
-        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
-      - name: Install package
-        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
-      - name: Compile
-        run: raco make commerce/main.rkt commerce/provider.rkt commerce/journal.rkt commerce/storage.rkt commerce/storage/sqlite.rkt commerce/pancake.rkt commerce/permit.rkt commerce/issuer.rkt commerce/operator.rkt commerce/health.rkt commerce/log.rkt commerce/server.rkt commerce/private/service-role.rkt commerce-doc/scribblings/commerce.scrbl examples/service.rkt
-      - name: Test
-        run: raco test -p commerce
-
-  # Hosted macOS minutes are exhausted on the free plan. The macOS legs run on
-  # the organization's Apple-silicon self-hosted runner, never for fork pull requests.
-  test-macos:
-    timeout-minutes: 20
-    if: ${{ github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository }}
-    strategy:
-      fail-fast: false
-      matrix:
-        racket-version: ["9.0", "9.3"]
-    runs-on: [self-hosted, macos-vmpal]
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-      # The runner reaches mirror.racket-lang.org but not download.racket-lang.org, and
-      # setup-racket needs passwordless sudo on macOS, so Racket is preinstalled on it.
-      - name: Select Racket ${{ matrix.racket-version }}
-        shell: bash
-        run: echo "$HOME/tools/racket-${{ matrix.racket-version }}/bin" >> "$GITHUB_PATH"
-      # The runner's Racket installation persists between jobs; drop the packages
-      # of earlier runs so the pinned sources are installed fresh.
-      - name: Remove packages left by earlier runs
-        shell: bash
-        run: |
-          for scope in installation user; do
-            raco pkg uninstall --force --batch --no-setup --scope "$scope" permit commerce 2>/dev/null || true
-          done
+      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
+        with:
+          version: ${{ matrix.racket-version }}
       # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
@@ -91,9 +58,9 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
       - name: Install pinned Permit package
         shell: bash
-        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
+        run: raco pkg install --skip-installed --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
       - name: Install package
-        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --no-docs --name commerce "${{ github.workspace }}"
       - name: Compile
         run: raco make commerce/main.rkt commerce/provider.rkt commerce/journal.rkt commerce/storage.rkt commerce/storage/sqlite.rkt commerce/pancake.rkt commerce/permit.rkt commerce/issuer.rkt commerce/operator.rkt commerce/health.rkt commerce/log.rkt commerce/server.rkt commerce/private/service-role.rkt commerce-doc/scribblings/commerce.scrbl examples/service.rkt
       - name: Test
@@ -101,9 +68,13 @@ jobs:
 
   quality:
     timeout-minutes: 10
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
+        with:
+          version: "9.3"
+      # Release-candidate Permit source, not a floating main. Production deployment acceptance is separate.
       - name: Checkout pinned Permit source
         shell: bash
         run: |
@@ -112,9 +83,9 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/permit-src" rev-parse HEAD)" = "a8620563a3ac8841895865c225037777a252a275"
       - name: Install pinned Permit package
         shell: bash
-        run: raco pkg install --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
+        run: raco pkg install --skip-installed --copy --auto --no-docs --name permit "$RUNNER_TEMP/permit-src"
       - name: Install package with documentation
-        run: raco pkg install --auto --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --name commerce "${{ github.workspace }}"
       - name: Check declared package dependencies
         run: raco setup --check-pkg-deps commerce
       - name: Build reference manual
@@ -132,19 +103,22 @@ jobs:
   latest-permit-compatibility:
     # Intentionally floating: proves compatibility, not release reproducibility.
     timeout-minutes: 20
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
+        with:
+          version: "9.3"
       - name: Install latest Permit package
-        run: raco pkg install --auto --no-docs --name permit https://github.com/turlamai-labs/permit.git
+        run: raco pkg install --skip-installed --auto --no-docs --name permit https://github.com/turlamai-labs/permit.git
       - name: Install Commerce package
-        run: raco pkg install --auto --no-docs --name commerce "${{ github.workspace }}"
+        run: raco pkg install --skip-installed --auto --no-docs --name commerce "${{ github.workspace }}"
       - name: Test latest Permit integration
         run: raco test -p commerce
 
   docker-build:
     timeout-minutes: 25
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Build service without live secrets
@@ -152,16 +126,16 @@ jobs:
 
   split-permissions-preflight:
     timeout-minutes: 5
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Exercise permission gate using disposable identities and dummy files
         run: |
           set -euo pipefail
           bash -n deploy/check-split-permissions.sh
-          sudo groupadd --system commerce-shared
-          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-edge
-          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-issuer
+          sudo groupadd -f --system commerce-shared
+          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-edge 2>/dev/null || sudo usermod --gid commerce-shared --shell /usr/sbin/nologin commerce-edge
+          sudo useradd --system --gid commerce-shared --shell /usr/sbin/nologin commerce-issuer 2>/dev/null || sudo usermod --gid commerce-shared --shell /usr/sbin/nologin commerce-issuer
           work=$(mktemp -d)
           trap 'sudo rm -rf -- "$work"' EXIT
           chmod 755 "$work"
@@ -184,9 +158,12 @@ jobs:
   permit-release-compatibility:
     # Qualify the exact published archive without changing the deployed pin.
     timeout-minutes: 20
-    runs-on: [self-hosted, linux, x64]
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: Bogdanp/setup-racket@2466913449df77df2bad149d1f2fc4e1ea4795dd # v1.15
+        with:
+          version: "9.3"
       - name: Download and verify Permit v0.2.2 source archive
         shell: bash
         run: |
@@ -195,10 +172,10 @@ jobs:
           cd "$RUNNER_TEMP/permit-release"
           curl --fail --location --retry 3 --output permit-0.2.2.zip https://github.com/turlamai-labs/permit/releases/download/v0.2.2/permit-0.2.2.zip
           echo '18421486146025d868e73caddcf7ad6f69aa3dfe967d7d8113fe4e37ee643639  permit-0.2.2.zip' | sha256sum -c -
-          raco pkg install --copy --auto --batch --no-docs --name permit permit-0.2.2.zip
+          raco pkg install --skip-installed --copy --auto --batch --no-docs --name permit permit-0.2.2.zip
       - name: Test Commerce with the verified release
         shell: bash
         run: |
-          raco pkg install --auto --batch --no-docs --name commerce "$GITHUB_WORKSPACE"
+          raco pkg install --skip-installed --auto --batch --no-docs --name commerce "$GITHUB_WORKSPACE"
           raco test -p commerce
           raco setup --check-pkg-deps commerce

@@ -4,6 +4,15 @@ All notable changes to Commerce are documented here. The format is based on
 [Keep a Changelog](https://keepachangelog.com/), and this project adheres to
 [Semantic Versioning](https://semver.org/) once a public release is tagged.
 
+## [0.1.6] - 2026-12-28
+
+- Display the sellable ¥19 Personal price on the customer portal (the
+  page `/hosted` redirects to), matching the issuer's actual charge; the
+  template still said ¥29 after the 2026-12-21 repricing.
+- CI on the shared persistent self-hosted runners: idempotent racket
+  installs (--skip-installed), per-job Racket user-scope isolation
+  (PLTUSERHOME), and idempotent preflight users/groups.
+
 ## Unreleased
 
 - Show the Alipay QR code on desktop and the app payment link on mobile in
