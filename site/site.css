@@ -1,0 +1,178 @@
+/* ============================================================
+   Commerce site.css — per-site sections only.
+   Shared frame lives in family.css (site-kit); do not duplicate.
+   ============================================================ */
+
+/* ---------- Install block (library CTA; no installer binaries) ---------- */
+.kit-install {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    max-width: 100%;
+    padding: 13px 18px;
+    background: var(--kit-surface);
+    border: 1px solid var(--kit-border-strong);
+    border-radius: var(--kit-radius-m);
+}
+.kit-install code {
+    background: none;
+    padding: 0;
+    font-size: 13.5px;
+    color: var(--kit-text);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.kit-install-prompt {
+    font-family: var(--kit-font-mono);
+    font-weight: 700;
+    color: var(--kit-accent-strong);
+    user-select: none;
+}
+.kit-install code { min-width: 0; }
+
+/* ---------- Hero proof chips ---------- */
+.hero-proof { margin-top: 28px; }
+
+/* ---------- Payment-to-rights showpiece ---------- */
+.commerce-stage { margin-top: 56px; }
+.commerce-chain {
+    display: grid;
+    grid-template-columns: 1fr auto 1.5fr auto 1fr;
+    gap: 14px;
+    align-items: stretch;
+}
+.chain-node {
+    min-width: 0;
+    padding: 20px;
+    background: var(--kit-bg-elevated);
+    border: 1px solid var(--kit-border);
+    border-radius: var(--kit-radius-m);
+    box-shadow: var(--kit-shadow);
+}
+.chain-node--accent {
+    border-color: var(--kit-border-strong);
+    box-shadow: var(--kit-shadow-lift);
+}
+.chain-tag {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: var(--kit-accent-soft-strong);
+    color: var(--kit-accent-strong);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.02em;
+}
+html[data-theme="dark"] .chain-tag { color: var(--kit-accent); }
+.chain-node h2 {
+    margin: 0 0 8px;
+    font-family: var(--kit-font-mono);
+    font-size: 1.05rem;
+}
+.chain-node p {
+    margin: 0;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    color: var(--kit-text-2);
+}
+.chain-node dl { margin: 0; }
+.chain-node dl > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 6px 0;
+    border-top: 1px solid var(--kit-border);
+    font-size: 0.84rem;
+}
+.chain-node dt { color: var(--kit-text-2); }
+.chain-node dd {
+    margin: 0;
+    font-family: var(--kit-font-mono);
+    color: var(--kit-accent-strong);
+}
+html[data-theme="dark"] .chain-node dd { color: var(--kit-accent); }
+.chain-arrow {
+    align-self: center;
+    color: var(--kit-accent-strong);
+    font-size: 1.3rem;
+}
+html[data-theme="dark"] .chain-arrow { color: var(--kit-accent); }
+@media (max-width: 900px) {
+    .commerce-chain { grid-template-columns: 1fr; }
+    .chain-arrow { transform: rotate(90deg); justify-self: center; }
+}
+
+/* ---------- Principles: numbered index cards ---------- */
+.principle-index { font-family: var(--kit-font-mono); }
+
+/* ---------- Terminal (quick start) ---------- */
+.terminal {
+    margin-top: 44px;
+    background: #1E1E22;
+    border-radius: var(--kit-radius-m);
+    box-shadow: var(--kit-shadow-lift);
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    text-align: left;
+}
+.terminal-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 14px;
+    background: rgba(255, 255, 255, 0.045);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+.terminal-bar i { width: 11px; height: 11px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); }
+.terminal-bar i:nth-child(1) { background: #FF5F57; }
+.terminal-bar i:nth-child(2) { background: #FEBC2E; }
+.terminal-bar i:nth-child(3) { background: #28C840; }
+.terminal-bar span {
+    flex: 1;
+    text-align: center;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
+    font-family: var(--kit-font-mono);
+    margin-right: 54px;
+}
+.terminal pre {
+    margin: 0;
+    padding: 20px 22px;
+    overflow-x: auto;
+}
+.terminal code {
+    font-family: var(--kit-font-mono);
+    font-size: 13px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.86);
+    white-space: pre;
+}
+.terminal .prompt { color: #C792EA; font-weight: 700; }
+.terminal .ok { color: #7EE2A8; font-weight: 700; }
+.start-source { margin-top: 24px; text-align: center; }
+.text-link {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--kit-accent-strong);
+}
+html[data-theme="dark"] .text-link { color: var(--kit-accent); }
+.text-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Prose sections ---------- */
+.why-prose, .boundary-prose, .adoption-prose {
+    max-width: var(--kit-prose-width);
+    margin-top: 32px;
+}
+#flow .kit-steps, #flow .kit-facts, #boundary .kit-facts { margin-top: 36px; }
+.start-links a {
+    font-size: 14.5px;
+    font-weight: 600;
+    color: var(--kit-accent-strong);
+}
+html[data-theme="dark"] .start-links a { color: var(--kit-accent); }
+.start-links a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* ---------- Icon visibility per theme ---------- */
+html[data-theme="light"] .kit-icon-moon { display: none; }
+html[data-theme="dark"] .kit-icon-sun { display: none; }

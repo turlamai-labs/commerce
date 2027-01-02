@@ -71,6 +71,12 @@ The server-side operation that resolves an Offer's policy, loads the entitlement
 lineage, creates a complete next revision, signs it through `permit/issuer`, and
 records delivery. Issuance is asynchronous and idempotent.
 
+The issuer name is the reverse-DNS identifier embedded in every Permit, read
+from COMMERCE_ISSUER at deployment. Every issued Permit verifies against it,
+so the deployed value must not change when product or company names change.
+Test fixtures use com.turinglambdaai; it is a technical identifier, not a
+company name.
+
 `commerce/permit` implements only the pure preparation boundary today. It maps
 a one-time grant to revision 0 or a withdrawal to a successor whose use window
 ends at issuance, then returns the complete Permit payload and its exact

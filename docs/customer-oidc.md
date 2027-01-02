@@ -99,7 +99,7 @@ to cover host failure. Casdoor backup and Commerce backup are separate.
 ## Publy key delivery
 
 On the same Unix host, provision the access-controlled socket described in
-[Publy's deploy guide](https://github.com/turlamai/publy/blob/main/deploy/README.md#optional-customer-key-recovery).
+[Publy's deploy guide](https://github.com/turlamai-labs/publy/blob/main/deploy/README.md#optional-customer-key-recovery).
 Initialize a private nonce database with `initialize-sqlite-hosted-replay-store!`
 from `commerce/hosted-replay/sqlite`. Preserve it across restarts. Pass the
 following options to `customer-portal-service.rkt` before its positional
