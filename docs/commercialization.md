@@ -3,8 +3,8 @@
 Status: implementation plan, 2026-11-13. This is not merchant admission,
 a live Offer, a pricing policy or a production-readiness certificate.
 Product prices and promises stay in product repositories; portfolio roles
-stay in the [portfolio](https://github.com/turlamai/turlamai.github.io/blob/master/PORTFOLIO.md).
-The dependency graph remains owned by [Keel](https://github.com/turlamai/keel/blob/main/docs/family-architecture.md).
+stay in the [portfolio](https://github.com/turlamai-labs/turlamai.github.io/blob/master/PORTFOLIO.md).
+The dependency graph remains owned by [Keel](https://github.com/turlamai-labs/keel/blob/main/docs/family-architecture.md).
 
 ## One rights system, explicit purchase channels
 

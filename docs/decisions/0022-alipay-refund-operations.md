@@ -1,7 +1,7 @@
 # ADR-0022: Alipay full-refund operation state and unknown outcomes
 
 - Status: Accepted for **operator-side implementation**, not live payment approval
-- Scope: [Commerce #23](https://github.com/turlamai/commerce/issues/23) and [#27](https://github.com/turlamai/commerce/issues/27)
+- Scope: [Commerce #23](https://github.com/turlamai-labs/commerce/issues/23) and [#27](https://github.com/turlamai-labs/commerce/issues/27)
 - Related: [ADR-0019](0019-provider-admission.md), [provider contract](../provider-contract.md)
 
 ## Failure mode

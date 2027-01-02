@@ -36,7 +36,7 @@
 <button id="load" type="button">Refresh accounts</button>
 </div>
 <section id="hosted" hidden aria-labelledby="hosted-title">
-  <div class="plan-heading"><h2 id="hosted-title">Publy Personal</h2><p><strong>¥29</strong> / 自然月</p></div>
+  <div class="plan-heading"><h2 id="hosted-title">Publy Personal</h2><p><strong>¥19</strong> / 自然月</p></div>
   <button id="enroll" type="button">查看购买方式</button>
   <p id="hosted-state" role="status" aria-live="polite"></p>
   <a id="checkout-link" hidden rel="noreferrer" target="_blank">打开支付宝 App 付款</a>
@@ -111,7 +111,7 @@ HTML
   </div>
   <article class="offer" aria-labelledby="offer-heading">
     <h2 id="offer-heading">Publy Personal</h2>
-    <p class="offer-price"><strong>¥29</strong> / 自然月</p>
+    <p class="offer-price"><strong>¥19</strong> / 自然月</p>
     <p>支付宝付款，手动续费</p>
     <ul>
       <li>连接 1 个微信公众号</li>

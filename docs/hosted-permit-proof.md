@@ -1,6 +1,6 @@
 # Hosted Permit proof read (development contract)
 
-This module is the second, stacked development slice for [#21](https://github.com/turlamai/commerce/issues/21) and [#27](https://github.com/turlamai/commerce/issues/27).
+This module is the second, stacked development slice for [#21](https://github.com/turlamai-labs/commerce/issues/21) and [#27](https://github.com/turlamai-labs/commerce/issues/27).
 It builds on the scoped ledger reader in PR #28. **No HTTP route is
 exposed**; the hosting service is responsible for authenticating its own
 service principal, setting the trusted server clock, and binding its internal
